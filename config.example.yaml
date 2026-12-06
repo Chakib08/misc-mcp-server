@@ -1,0 +1,35 @@
+# Copy to ./config.yaml or ~/.config/misc-mcp/config.yaml (or pass --config / set MISC_MCP_CONFIG).
+# Everything is optional: with no config the server still works with ~/.ssh/config aliases
+# and raw "user@host:port" targets.
+
+connectors: [ssh, adb]       # which connectors to load
+
+limits:
+  max_output_chars: 20000    # longer command output is truncated (head + tail kept)
+  default_timeout: 60        # seconds
+
+ssh:
+  defaults:                  # applied to every device below (device keys override)
+    connect_timeout: 10
+    verify_host_key: true    # false = skip known_hosts check (trusted LAN only!)
+  devices:
+    rpi4:
+      host: 192.168.1.50
+      user: pi
+      key: ~/.ssh/id_ed25519
+      description: Raspberry Pi 4 on the bench
+    jetson:
+      host: jetson-nano.local
+      user: jetson
+      port: 22
+      password_env: JETSON_PASSWORD        # read password from this env var (don't hardcode)
+      sudo_password_env: JETSON_PASSWORD   # enables ssh_exec(sudo=true) with sudo -S
+      description: Jetson Nano 4GB
+
+adb:
+  # adb_path: /opt/platform-tools/adb     # default: `adb` from PATH
+  devices:
+    android-board:
+      serial: 192.168.1.70:5555            # network device: auto `adb connect` before use
+    usb-phone:
+      serial: R58M123ABC                   # USB serial from `adb devices`

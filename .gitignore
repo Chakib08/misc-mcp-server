@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# misc-mcp local config (contains device addresses)
+config.yaml
