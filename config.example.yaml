@@ -9,9 +9,14 @@ limits:
   default_timeout: 60        # seconds
 
 ssh:
-  defaults:                  # applied to every device below (device keys override)
+  # known_hosts: ~/.ssh/known_hosts      # or $MISC_MCP_KNOWN_HOSTS (the Docker image uses /data/known_hosts)
+  defaults:                  # applied to every device below and to ad-hoc targets (device keys override)
     connect_timeout: 10
-    verify_host_key: true    # false = skip known_hosts check (trusted LAN only!)
+    # accept-new: trust a board the first time, refuse if its key later changes (default, agent-friendly)
+    # strict:     only hosts already in known_hosts
+    # off:        no verification (trusted LAN only!)
+    host_key_policy: accept-new
+    # jobs_dir: /tmp/misc-mcp-jobs        # where background job logs live on the device
   devices:
     rpi4:
       host: 192.168.1.50
@@ -28,6 +33,7 @@ ssh:
 
 adb:
   # adb_path: /opt/platform-tools/adb     # default: `adb` from PATH
+  # jobs_dir: /data/local/tmp/misc-mcp-jobs
   devices:
     android-board:
       serial: 192.168.1.70:5555            # network device: auto `adb connect` before use

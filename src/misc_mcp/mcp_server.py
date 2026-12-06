@@ -22,7 +22,7 @@ Prefer *_board_info / adb_device_info to get an overview before running ad-hoc c
 """
 
 
-def build_server(config: Config) -> MCPServer:
+def build_server(config: Config, log_level: str = "WARNING") -> MCPServer:
     cleanups: list[connectors.Cleanup] = []
 
     @asynccontextmanager
@@ -41,6 +41,7 @@ def build_server(config: Config) -> MCPServer:
         version=__version__,
         instructions=INSTRUCTIONS,
         lifespan=lifespan,
+        log_level=log_level.upper(),
     )
     for name in config.connectors:
         cleanup = connectors.load(name).register(mcp, config)
@@ -64,7 +65,7 @@ def main(argv: list[str] | None = None) -> None:
 
     config = load_config(args.config)
     log.info("config: %s", config.source or "(defaults)")
-    mcp = build_server(config)
+    mcp = build_server(config, args.log_level)
     if args.transport == "stdio":
         mcp.run("stdio")
     else:
